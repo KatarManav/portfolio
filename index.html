@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Login | Campus Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef2f8;
+    padding: 25px;
+}
+
+/* Main Container */
+.container {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 620px;
+    display: flex;
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(15, 35, 70, 0.15);
+    animation: appear 0.8s ease;
+}
+
+/* Left Section */
+.left-panel {
+    width: 48%;
+    background: linear-gradient(145deg, #101f45, #174b87);
+    color: white;
+    padding: 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.left-panel::before,
+.left-panel::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+}
+
+.left-panel::before {
+    width: 350px;
+    height: 350px;
+    right: -130px;
+    top: -100px;
+}
+
+.left-panel::after {
+    width: 250px;
+    height: 250px;
+    left: -100px;
+    bottom: -80px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    z-index: 1;
+}
+
+.logo {
+    width: 48px;
+    height: 48px;
+    background: white;
+    color: #173c70;
+    border-radius: 13px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.brand h2 {
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+.brand p {
+    font-size: 11px;
+    opacity: 0.75;
+    margin-top: 3px;
+}
+
+.welcome {
+    z-index: 1;
+    margin-top: 35px;
+}
+
+.welcome h1 {
+    font-size: 39px;
+    line-height: 1.25;
+    margin-bottom: 20px;
+}
+
+.welcome h1 span {
+    color: #68c7ff;
+}
+
+.welcome p {
+    color: #d2e1f5;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 360px;
+}
+
+.features {
+    z-index: 1;
+    margin-top: 40px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 18px 0;
+    font-size: 13px;
+    color: #e0ecfa;
+}
+
+.feature-icon {
+    width: 34px;
+    height: 34px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+}
+
+.footer-left {
+    z-index: 1;
+    font-size: 11px;
+    color: #b6cce5;
+}
+
+/* Right Section */
+.right-panel {
+    width: 52%;
+    padding: 65px 65px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-heading {
+    margin-bottom: 35px;
+}
+
+.login-heading .tag {
+    color: #2875c7;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.login-heading h2 {
+    color: #172c4d;
+    font-size: 31px;
+    margin: 10px 0;
+}
+
+.login-heading p {
+    color: #8994a5;
+    font-size: 13px;
+}
+
+/* Form */
+.form-group {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #34435b;
+    margin-bottom: 9px;
+}
+
+.input-box {
+    position: relative;
+}
+
+.input-box input {
+    width: 100%;
+    height: 51px;
+    border: 1px solid #dce3ed;
+    background: #f9fbfe;
+    border-radius: 9px;
+    padding: 0 45px 0 15px;
+    outline: none;
+    font-size: 13px;
+    color: #24344d;
+    transition: 0.3s;
+}
+
+.input-box input:focus {
+    border-color: #2875c7;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(40,117,199,0.10);
+}
+
+.input-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8a98ad;
+    font-size: 17px;
+}
+
+.toggle-password {
+    cursor: pointer;
+    background: none;
+    border: none;
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    font-size: 12px;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 5px 0 27px;
+    font-size: 12px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #68758a;
+}
+
+.remember input {
+    accent-color: #2875c7;
+}
+
+.options a {
+    color: #2875c7;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.options a:hover {
+    text-decoration: underline;
+}
+
+/* Login Button */
+.login-btn {
+    width: 100%;
+    height: 51px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(110deg, #174b87, #287dcc);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(40,117,199,0.25);
+}
+
+.login-btn:active {
+    transform: scale(0.99);
+}
+
+.message {
+    font-size: 12px;
+    margin-top: 15px;
+    text-align: center;
+    min-height: 18px;
+    color: #2875c7;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0;
+    color: #a0aaba;
+    font-size: 11px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    height: 1px;
+    background: #e7ebf1;
+    flex: 1;
+}
+
+.support {
+    text-align: center;
+    font-size: 12px;
+    color: #8994a5;
+}
+
+.support a {
+    color: #2875c7;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.right-footer {
+    margin-top: 40px;
+    text-align: center;
+    color: #a0aaba;
+    font-size: 10px;
+}
+
+/* Animation */
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Responsive */
+@media(max-width: 750px) {
+    .container {
+        flex-direction: column;
+        max-width: 480px;
+    }
+
+    .left-panel {
+        width: 100%;
+        min-height: 270px;
+        padding: 30px;
+    }
+
+    .welcome {
+        margin-top: 35px;
+    }
+
+    .welcome h1 {
+        font-size: 28px;
+    }
+
+    .welcome p {
+        font-size: 12px;
+    }
+
+    .features,
+    .footer-left {
+        display: none;
+    }
+
+    .right-panel {
+        width: 100%;
+        padding: 40px 30px;
+    }
+}
+
+@media(max-width: 400px) {
+    body {
+        padding: 12px;
+    }
+
+    .right-panel {
+        padding: 35px 22px;
+    }
+
+    .options {
+        font-size: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+
+        <div class="brand">
+            <div class="logo">C</div>
+            <div>
+                <h2>COLLEGE NAME</h2>
+                <p>EXCELLENCE • KNOWLEDGE • SUCCESS</p>
+            </div>
+        </div>
+
+        <div class="welcome">
+            <h1>Your Future<br>Starts <span>Here.</span></h1>
+            <p>
+                Welcome to your college student portal.
+                Access your academic information, stay updated
+                and make the most of your campus experience.
+            </p>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">📚</div>
+                    <span>Access your academic records</span>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">📅</div>
+                    <span>Track attendance and schedules</span>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🎓</div>
+                    <span>Stay connected with campus updates</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-left">
+            © 2026 College Name. All rights reserved.
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+
+        <div class="login-heading">
+            <span class="tag">STUDENT PORTAL</span>
+            <h2>Welcome Back!</h2>
+            <p>Please enter your credentials to access your account.</p>
+        </div>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label for="studentId">Student ID / Registration Number</label>
+
+                <div class="input-box">
+                    <input
+                        type="text"
+                        id="studentId"
+                        placeholder="Enter your student ID"
+                        required
+                    >
+                    <span class="input-icon">♙</span>
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <div class="input-box">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        id="togglePassword"
+                    >SHOW</button>
+                </div>
+            </div>
+
+
+            <div class="options">
+                <label class="remember">
+                    <input type="checkbox" id="remember">
+                    Remember me
+                </label>
+
+                <a href="#" id="forgotLink">Forgot Password?</a>
+            </div>
+
+
+            <button type="submit" class="login-btn">
+                SIGN IN →
+            </button>
+
+            <p class="message" id="message"></p>
+
+        </form>
+
+        <div class="divider">SECURE STUDENT ACCESS</div>
+
+        <div class="support">
+            Having trouble logging in?
+            <a href="mailto:support@college.edu">Contact Support</a>
+        </div>
+
+        <div class="right-footer">
+            Designed for a smarter campus experience.
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// Show / Hide Password
+const password = document.getElementById("password");
+const toggle = document.getElementById("togglePassword");
+
+toggle.addEventListener("click", function() {
+    if(password.type === "password") {
+        password.type = "text";
+        toggle.textContent = "HIDE";
+    } else {
+        password.type = "password";
+        toggle.textContent = "SHOW";
+    }
+});
+
+
+// Login Form Validation
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const studentId = document.getElementById("studentId").value.trim();
+    const pass = password.value;
+    const message = document.getElementById("message");
+
+    if(studentId === "" || pass === "") {
+        message.style.color = "#dc3545";
+        message.textContent = "Please fill in all the required fields.";
+        return;
+    }
+
+    message.style.color = "#2875c7";
+    message.textContent = "Login form submitted! Connect your authentication system.";
+
+});
+
+
+// Forgot Password Demo
+document.getElementById("forgotLink").addEventListener("click", function(e) {
+    e.preventDefault();
+    alert("Please contact your college administration to reset your password.");
+});
+
+</script>
+
+</body>
+</html>
